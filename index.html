@@ -176,6 +176,9 @@
             ><span class="mono">06</span><span class="d">Contact</span></a
           >
         </li>
+        <li>
+          <a href="hire.html"><span class="mono">07</span><span class="d">Rate card</span></a>
+        </li>
       </ol>
     </nav>
 
@@ -1492,12 +1495,25 @@
             <span class="ct-mail" id="mail">sdas169797@gmail.com</span
             ><button class="pill" id="copy">Copy email</button>
           </div>
+          <p class="ct-note">
+            Questions, collaborations, or a second pair of eyes. Paid work has fixed prices and dates on the
+            <a href="hire.html">rate card</a>.
+          </p>
           <form
             class="ct-form"
             id="contact-form"
             action="https://formspree.io/f/xoedrlgz"
             method="POST"
           >
+            <input type="hidden" name="_subject" value="Portfolio question or collaboration" />
+            <input
+              type="text"
+              name="_gotcha"
+              class="ct-hp"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
             <label class="ct-f"
               ><span>Name</span
               ><input
@@ -1516,6 +1532,15 @@
                 autocomplete="email"
                 placeholder="you@example.com"
             /></label>
+            <label class="ct-f"
+              ><span>What do you need?</span
+              ><select name="need" required>
+                <option value="" disabled selected>Choose one</option>
+                <option>Just a question</option>
+                <option>Collaboration</option>
+                <option>Something else</option>
+              </select></label
+            >
             <label class="ct-f"
               ><span>Message</span
               ><textarea

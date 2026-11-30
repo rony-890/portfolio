@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Subhankar Das, frontend. Rate card.</title>
+<meta name="description" content="Fixed-price landing pages for founders and agencies: $149 for a teardown, $299 for one page, $699 for a launch site. Hand-written HTML and CSS, shipped in five days." />
+<meta name="theme-color" content="#0f372b" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* Hallmark · shape: Rate card (masthead, hero, rate table, small print, how it runs, questions, booking) · genre: editorial · theme: site (portfolio tokens, by project) · job: hire, the booking button in the hero and again at the close · nav: masthead plus a contents rail in the wide margin, one number per section, tracking the one in view · footer: one line, name and place · hero: custom, top-aligned sheet opener, no fill · signature: the price column set at display size, the whole page ruled and never carded · motion: the sheet settles once on load, the rail tracks the section in view, colour on hover, all off under reduced motion · accent: one red, the two booking buttons, under 3% of the page */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, three competing rules at the section seams and a mono price column that fought the display face; set one accent rule, one hairline, and kept the money in mono so the prices read as a column */
+
+  :root {
+    --bg: #0f372b;
+    --bg-deep: #0a2820;
+    --ink: #efe7da;
+    --ink-soft: #cfc7b8;
+    --hair: #3f5a4e;
+    --line: #c62f28;
+    --paper: #efe7da;
+    --on-line: #fbf0e2;
+
+    --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+    --body: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+
+    --max: 1240px;
+    --text-display: clamp(3rem, 7vw, 6.4rem);
+    --text-section: clamp(2.1rem, 3.1vw, 2.75rem);
+    --text-price: clamp(2rem, 3.4vw, 3.1rem);
+    --text-title: 1.0625rem;
+    --text-body: 1.0625rem;
+    --text-small: 0.8125rem;
+
+    --space-3xs: 0.25rem;
+    --space-2xs: 0.5rem;
+    --space-xs: 0.75rem;
+    --space-s: 1rem;
+    --space-m: 1.5rem;
+    --space-l: 2rem;
+    --space-xl: 3rem;
+    --space-2xl: 4rem;
+    --space-3xl: 6rem;
+    --space-4xl: 8rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    background: var(--bg);
+    color-scheme: dark;
+    overflow-x: clip;
+    scrollbar-color: var(--hair) var(--bg);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: 1.55;
+    caret-color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--ink); color: var(--bg); }
+
+  .sheet {
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: clamp(var(--space-m), 5vw, var(--space-2xl));
+  }
+
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  a:hover { text-decoration-thickness: 2px; }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* masthead */
+  .mast {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding-block: var(--space-m);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .mark {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .mast-end {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-m);
+  }
+
+  .place { color: var(--ink-soft); font-size: var(--text-small); }
+
+  .back {
+    font-size: var(--text-small);
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  .back:hover { color: var(--ink-soft); }
+
+  /* hero */
+  .opening {
+    padding-block: clamp(var(--space-2xl), 7vw, var(--space-3xl)) var(--space-3xl);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: var(--text-display);
+    line-height: 1.02;
+    text-wrap: balance;
+    letter-spacing: 0.005em;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  .lede {
+    margin: var(--space-m) 0 0;
+    max-width: 42ch;
+    font-size: 1.1875rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .acts {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+    margin-top: var(--space-l);
+  }
+
+  .book {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding-inline: var(--space-m);
+    background: var(--line);
+    color: var(--on-line);
+    font-family: var(--body);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 160ms ease-out, color 160ms ease-out;
+  }
+
+  .book:hover { background: var(--ink); color: var(--bg); }
+  .book:active { background: var(--bg-deep); color: var(--ink-soft); }
+
+  .aside-note {
+    margin: var(--space-m) 0 0;
+    font-size: var(--text-small);
+    color: var(--ink-soft);
+  }
+
+  /* section head */
+  h2 {
+    margin: 0 0 var(--space-m);
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: var(--text-section);
+    line-height: 1.06;
+    text-wrap: balance;
+    letter-spacing: 0.005em;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  h3 {
+    margin: 0 0 var(--space-s);
+    font-family: var(--body);
+    font-size: var(--text-body);
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  /* the rate card */
+  .rates-wrap {
+    padding-block: 0;
+  }
+
+  .rates {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .rates caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .rates th {
+    padding: 0 0 var(--space-xs);
+    border-bottom: 1px solid var(--hair);
+    font-family: var(--body);
+    font-size: var(--text-small);
+    font-weight: 400;
+    color: var(--ink-soft);
+    text-align: left;
+    vertical-align: bottom;
+  }
+
+  .rates th.c-work { width: 17%; }
+  .rates th.c-inc { width: 49%; }
+  .rates th.c-days { width: 14%; }
+  .rates th.c-price { width: 20%; text-align: right; }
+
+  .rates td, .rates tbody th {
+    padding-block: var(--space-l);
+    border-bottom: 1px solid var(--hair);
+    vertical-align: baseline;
+  }
+
+  .rates tbody th {
+    padding-right: var(--space-s);
+    font-family: var(--body);
+    font-size: var(--text-title);
+    font-weight: 500;
+    text-align: left;
+    color: var(--ink);
+  }
+
+  .inc {
+    padding-right: var(--space-l);
+    font-size: var(--text-body);
+    color: var(--ink-soft);
+  }
+
+  .days {
+    font-size: var(--text-small);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .price {
+    font-family: var(--mono);
+    font-size: var(--text-price);
+    font-weight: 400;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .rates-note {
+    margin: var(--space-m) 0 0;
+    font-size: var(--text-small);
+    color: var(--ink-soft);
+  }
+
+  /* small print */
+  .print {
+    margin-top: clamp(var(--space-2xl), 8vw, var(--space-4xl));
+    padding-block: clamp(var(--space-xl), 5vw, var(--space-2xl));
+    border-top: 1px solid var(--hair);
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-xl) var(--space-2xl);
+  }
+
+  .cols ul { list-style: none; margin: 0; padding: 0; }
+  .cols li {
+    padding-block: var(--space-xs);
+    font-size: var(--text-body);
+    color: var(--ink-soft);
+    border-top: 1px solid var(--hair);
+  }
+  .cols li:first-child { border-top: 0; padding-top: 0; }
+
+  .closer-rule {
+    margin-top: var(--space-m);
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--hair);
+    font-size: var(--text-body);
+    color: var(--ink);
+  }
+
+  /* how it runs */
+  .runs {
+    margin-top: clamp(var(--space-2xl), 8vw, var(--space-4xl));
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: var(--space-s);
+    padding-block: var(--space-m);
+    border-top: 1px solid var(--hair);
+    font-size: var(--text-body);
+    color: var(--ink-soft);
+  }
+
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: var(--text-small);
+    color: var(--ink);
+    padding-top: 0.2em;
+  }
+
+  .steps b { color: var(--ink); font-weight: 500; }
+
+  /* questions */
+  .faq {
+    margin-top: clamp(var(--space-2xl), 8vw, var(--space-4xl));
+    padding-top: clamp(var(--space-xl), 5vw, var(--space-2xl));
+    border-top: 1px solid var(--hair);
+  }
+
+  .qa { margin: 0; }
+  .qa div {
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: var(--space-s) var(--space-xl);
+    padding-block: var(--space-m);
+    border-top: 1px solid var(--hair);
+  }
+  .qa div:first-child { border-top: 0; padding-top: 0; }
+
+  .qa dt { font-size: var(--text-body); font-weight: 500; color: var(--ink); }
+  .qa dd { margin: 0; font-size: var(--text-body); color: var(--ink-soft); max-width: 46ch; }
+
+  /* close */
+  .close-band {
+    margin-top: clamp(var(--space-2xl), 8vw, var(--space-3xl));
+    background: var(--bg-deep);
+    color: var(--ink);
+    padding: clamp(var(--space-xl), 6vw, var(--space-3xl)) clamp(var(--space-m), 4vw, var(--space-2xl));
+  }
+
+  .close-band h2 { font-size: var(--text-display); line-height: 1.02; margin-bottom: var(--space-s); }
+  .close-band p { margin: 0; max-width: 44ch; color: var(--ink-soft); }
+  .close-acts {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+    margin-top: var(--space-l);
+  }
+  .close-band .aside-note { margin-top: var(--space-s); }
+
+  /* footer */
+  .foot-groups { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-l); }
+
+  .foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    padding-block: var(--space-l) var(--space-2xl);
+    font-size: var(--text-small);
+    color: var(--ink-soft);
+  }
+
+  /* contents rail */
+  .doc { display: block; }
+  .rail { display: none; }
+
+  section[id] { scroll-margin-top: var(--space-m); }
+
+  @media (min-width: 1180px) {
+    .doc {
+      display: grid;
+      grid-template-columns: 8rem minmax(0, 1fr);
+      column-gap: var(--space-m);
+      align-items: start;
+      border-top: 1px solid var(--hair);
+      padding-top: var(--space-xl);
+    }
+
+    .rail {
+      display: grid;
+      gap: var(--space-3xs);
+      position: sticky;
+      top: var(--space-xl);
+    }
+
+    .rail a {
+      display: flex;
+      gap: var(--space-2xs);
+      padding-block: var(--space-3xs);
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      color: var(--ink-soft);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 140ms ease-out;
+    }
+
+    .rail a span:first-child {
+      font-family: var(--mono);
+      font-size: 0.6875rem;
+      color: var(--ink-soft);
+      padding-top: 0.18em;
+    }
+
+    .rail a:hover,
+    .rail a[aria-current="true"],
+    .rail a[aria-current="true"] span:first-child { color: var(--ink); }
+
+    .rail a[aria-current="true"] { font-weight: 500; }
+  }
+
+  /* the sheet settles once, on load */
+  @keyframes settle {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .opening > * { animation: settle 620ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .opening > *:nth-child(2) { animation-delay: 90ms; }
+  .opening > *:nth-child(3) { animation-delay: 180ms; }
+  .opening > *:nth-child(4) { animation-delay: 270ms; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  @media (max-width: 860px) {
+    .rates thead { display: none; }
+    .rates, .rates tbody, .rates tr, .rates td, .rates tbody th { display: block; width: 100%; }
+    .rates tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-2xs) var(--space-m);
+      padding-block: var(--space-m);
+      border-bottom: 1px solid var(--hair);
+    }
+    .rates td, .rates tbody th { padding: 0; border-bottom: 0; }
+    .rates tbody th { font-size: var(--text-body); grid-column: 1; align-self: baseline; }
+    .price { grid-column: 2; grid-row: 1; font-size: 1.5rem; align-self: baseline; }
+    .inc { grid-column: 1 / -1; padding-right: 0; }
+    .days { grid-column: 1 / -1; }
+    .qa div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  }
+
+  @media (min-width: 880px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-2xl);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="mast">
+    <a class="mark" href="index.html" aria-label="Subhankar Das, back to the portfolio">Subhu</a>
+    <div class="mast-end">
+      <span class="place">India</span>
+      <a class="back" href="index.html">Portfolio</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="opening">
+      <h1>Your page, shipped in five days.</h1>
+      <p class="lede">Hand-written HTML and CSS, a fixed price, live on day two.</p>
+      <div class="acts">
+        <a class="book" href="#start">Book the 15-minute call</a>
+      </div>
+      <p class="aside-note">I take one project at a time, in USD, paid by Wise.</p>
+    </section>
+
+    <div class="doc">
+      <nav class="rail" aria-label="Sections">
+        <a href="#costs"><span>01</span><span>What it costs</span></a>
+        <a href="#terms"><span>02</span><span>The small print</span></a>
+        <a href="#runs"><span>03</span><span>How it runs</span></a>
+        <a href="#questions"><span>04</span><span>Questions</span></a>
+        <a href="#start"><span>05</span><span>Book the call</span></a>
+      </nav>
+      <div class="doc-body">
+
+    <section class="rates-wrap" id="costs" aria-labelledby="rates-head">
+      <h2 id="rates-head">What it costs</h2>
+      <table class="rates">
+        <caption>Three ways to work together, with the price and the delivery time for each.</caption>
+        <thead>
+          <tr>
+            <th class="c-work" scope="col">Work</th>
+            <th class="c-inc" scope="col">What you get</th>
+            <th class="c-days" scope="col">Ready in</th>
+            <th class="c-price" scope="col">Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Teardown</th>
+            <td class="inc">A ten-minute video of your page, three fixes ranked by what they cost you, and I ship the first one.</td>
+            <td class="days">48 hours</td>
+            <td class="price">$149</td>
+          </tr>
+          <tr>
+            <th scope="row">Landing page</th>
+            <td class="inc">One page in your words, a working form, deployed to your domain, one revision round.</td>
+            <td class="days">5 days</td>
+            <td class="price">$299</td>
+          </tr>
+          <tr>
+            <th scope="row">Launch site</th>
+            <td class="inc">That page plus two inner pages, analytics wired, two revision rounds, and a handover call.</td>
+            <td class="days">9 days</td>
+            <td class="price">$699</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="rates-note">Quoted as a week, delivered in five days, and the number does not change halfway.</p>
+    </section>
+
+    <section class="print" id="terms">
+      <h2>The small print</h2>
+      <div class="cols">
+        <div>
+          <h3>Not in the price</h3>
+          <ul>
+            <li>Copywriting. Send the words and I will shape them.</li>
+            <li>A logo, a brand, or photography.</li>
+            <li>More revision rounds than the row says.</li>
+            <li>Hosting, once your traffic outgrows the free tier.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>How you pay</h3>
+          <ul>
+            <li>Half to book the slot, half when it ships.</li>
+            <li>In full, and I start within 24 hours with one extra revision.</li>
+            <li>The launch site can be split 40, 40, 20.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="closer-rule">The price never moves. The scope does.</p>
+    </section>
+
+    <section class="runs" id="runs">
+      <h2>How it runs</h2>
+      <ol class="steps">
+        <li><span><b>Fifteen minutes on a call.</b> What the page has to do, who reads it, what done means.</span></li>
+        <li><span><b>Half the fee.</b> Then one shared page for scope, dates, and the words you are sending me.</span></li>
+        <li><span><b>A live preview on day two.</b> Feedback in one batch, not thirteen messages.</span></li>
+        <li><span><b>Deployed on your domain.</b> Lighthouse and accessibility reports attached, then the final invoice.</span></li>
+      </ol>
+    </section>
+
+    <section class="faq" id="questions">
+      <h2>Questions</h2>
+      <dl class="qa">
+        <div>
+          <dt>Do you work with agencies?</dt>
+          <dd>Yes. White-label, your name on it, and I invoice the agency.</dd>
+        </div>
+        <div>
+          <dt>What if I do not like the page?</dt>
+          <dd>You see it on day two. If the direction is wrong, you stop and pay nothing more.</dd>
+        </div>
+        <div>
+          <dt>Who writes the code?</dt>
+          <dd>I do, every line. No template, no page builder.</dd>
+        </div>
+        <div>
+          <dt>Why is it this cheap?</dt>
+          <dd>I am early, and I want the case study more than the margin. The price rises after three clients.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="close-band" id="start">
+      <h2>Book the call</h2>
+      <p>Fifteen minutes on Google Meet. Bring the page you have and the result you want.</p>
+      <div class="close-acts">
+        <a class="book" href="https://cal.com/subhankar-das-8900/15min">Pick a time</a>
+      </div>
+      <p class="aside-note">If I am the wrong person for the job, I will say so on the call.</p>
+    </section>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="foot">
+    <span>Subhankar Das, India</span>
+    <div class="foot-groups">
+      <a href="index.html">Portfolio</a>
+      <span>Invoices in USD, paid by Wise</span>
+    </div>
+  </footer>
+
+</div>
+<script>
+(function () {
+  var links = document.querySelectorAll(".rail a");
+  if (!("IntersectionObserver" in window) || !links.length) return;
+
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.removeAttribute("aria-current"); });
+      var hit = byId[e.target.id];
+      if (hit) hit.setAttribute("aria-current", "true");
+    });
+  }, { rootMargin: "0px 0px -55% 0px" });
+
+  document.querySelectorAll("main section[id]").forEach(function (s) { spy.observe(s); });
+})();
+</script>
+</body>
+</html>
