@@ -1003,19 +1003,29 @@
 
   var shown = 0;
   var raf = 0;
+  var settle = 0;
+
+  function snap() {
+    cancelAnimationFrame(raf);
+    clearTimeout(settle);
+    totalEl.textContent = money(shown);
+  }
 
   function setTotal(to) {
-    if (reduce) { totalEl.textContent = money(to); shown = to; return; }
+    if (reduce) { shown = to; snap(); return; }
     var from = shown;
     var start = performance.now();
     cancelAnimationFrame(raf);
+    clearTimeout(settle);
     function step(t) {
       var p = Math.min(1, (t - start) / 320);
       var e = 1 - Math.pow(1 - p, 3);
       totalEl.textContent = money(Math.round(from + (to - from) * e));
       if (p < 1) { raf = requestAnimationFrame(step); } else { shown = to; }
     }
+    shown = to;
     raf = requestAnimationFrame(step);
+    settle = setTimeout(snap, 380);
   }
 
   function draw() {
