@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-/* Hallmark · shape: Rate card (masthead, hero, rate table, small print, how it runs, questions, booking) · genre: editorial · theme: site (portfolio tokens, by project) · job: hire, the booking button in the hero and again at the close · nav: masthead plus a contents rail in the wide margin, one number per section, tracking the one in view · footer: one line, name and place · hero: custom, top-aligned sheet opener, no fill · signature: the price column set at display size, the whole page ruled and never carded · motion: the sheet settles once on load, the rail tracks the section in view, colour on hover, all off under reduced motion · accent: one red, the two booking buttons, under 3% of the page */
+/* Hallmark · shape: Rate card (masthead, hero, rate table, estimate builder, small print, how it runs, questions, booking) · genre: editorial · theme: site (portfolio tokens, by project) · job: hire, the booking button in the hero and again at the close · nav: masthead plus a contents rail in the wide margin, one number per section, tracking the one in view · footer: one line, name and place · hero: custom, top-aligned sheet opener, no fill · signature: the price column set at display size and, under it, a slip you fill in, the whole page ruled and never carded · motion: the sheet settles once on load, the rail tracks the section in view, the slip total counts to the new number, colour on hover, all off under reduced motion · accent: one red, the two booking buttons, under 3% of the page */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, three competing rules at the section seams and a mono price column that fought the display face; set one accent rule, one hairline, and kept the money in mono so the prices read as a column */
 
   :root {
@@ -489,6 +489,240 @@
     }
   }
 
+
+  /* estimate builder — a slip you fill in */
+  .builder {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-l);
+    border-top: 2px solid var(--ink);
+  }
+
+  .builder-head {
+    margin: 0 0 var(--space-2xs);
+    font-family: var(--display);
+    font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+    font-weight: 400;
+    line-height: 1.04;
+  }
+
+  .builder-sub {
+    margin: 0 0 var(--space-l);
+    max-width: 52ch;
+    color: var(--ink-soft);
+  }
+
+  .builder-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 360px);
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  .picks { min-width: 0; }
+  .picks fieldset {
+    margin: 0 0 var(--space-l);
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .picks legend {
+    padding: 0;
+    margin-bottom: var(--space-2xs);
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  .pick,
+  .addon {
+    position: relative;
+    display: grid;
+    align-items: baseline;
+    gap: 0 var(--space-s);
+    padding-block: var(--space-s);
+    border-bottom: 1px solid var(--hair);
+    cursor: pointer;
+  }
+
+  .pick { grid-template-columns: 18px minmax(0, 1fr) auto; }
+
+  .pick input:disabled ~ .box,
+  .addon input:disabled ~ .box {
+    background: transparent;
+    border-color: var(--hair);
+  }
+
+  .pick input:disabled ~ .pick-name,
+  .addon input:disabled ~ .addon-text b { color: var(--hair); }
+
+  .pick:has(input:disabled),
+  .addon:has(input:disabled) { cursor: not-allowed; }
+  .addon { grid-template-columns: 18px minmax(0, 1fr) auto; }
+
+  .pick input,
+  .addon input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    margin: 0;
+  }
+
+  .box {
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--ink-soft);
+    align-self: center;
+    transition: background-color 140ms ease-out, border-color 140ms ease-out;
+  }
+
+  .pick input:checked ~ .box,
+  .addon input:checked ~ .box { background: var(--ink); border-color: var(--ink); }
+
+  .pick input:focus-visible ~ .box,
+  .addon input:focus-visible ~ .box { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .pick-name {
+    font-size: var(--text-title);
+    color: var(--ink-soft);
+  }
+
+  .pick input:checked ~ .pick-name { color: var(--ink); }
+
+  .pick-price,
+  .addon-price {
+    font-family: var(--mono);
+    font-size: var(--text-small);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .addon-text b {
+    display: block;
+    font-size: var(--text-body);
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+
+  .addon input:checked ~ .addon-text b { color: var(--ink); }
+
+  .addon-text small {
+    display: block;
+    font-size: var(--text-small);
+    color: var(--ink-soft);
+    opacity: 0.75;
+  }
+
+  .slip {
+    border: 1px solid var(--hair);
+    border-bottom-style: dashed;
+    padding: var(--space-m);
+    background: var(--bg-deep);
+  }
+
+  .slip-top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding-bottom: var(--space-2xs);
+    border-bottom: 1px solid var(--hair);
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  .slip-title {
+    margin: var(--space-s) 0 var(--space-2xs);
+    font-family: var(--display);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .slip-lines {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .slip-lines li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding-block: 0.3rem;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-soft);
+  }
+
+  .slip-lines li.is-base { color: var(--ink); }
+
+  .slip-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-s);
+    margin-top: var(--space-xs);
+    padding-top: var(--space-s);
+    border-top: 1px dashed var(--hair);
+  }
+
+  .slip-total span {
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+
+  .slip-total strong {
+    font-family: var(--mono);
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slip-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-2xs);
+    margin: var(--space-s) 0 0;
+  }
+
+  .slip-meta dt {
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+
+  .slip-meta dd {
+    margin: 2px 0 0;
+    font-family: var(--mono);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .slip-cta {
+    margin-top: var(--space-m);
+    width: 100%;
+    background: var(--ink);
+    color: var(--bg-deep);
+  }
+
+  .slip-cta:hover { background: var(--ink-soft); color: var(--bg-deep); }
+  .slip-cta:active { background: var(--ink); color: var(--bg); }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 860px) {
+    .builder-grid { grid-template-columns: 1fr; gap: var(--space-l); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       transition-duration: 0.01ms !important;
@@ -514,11 +748,11 @@
 
     <section class="opening">
       <h1>Your page, shipped in five days.</h1>
-      <p class="lede">Hand-written HTML and CSS, a fixed price, live on day two.</p>
+      <p class="lede">Hand-written HTML and CSS, one fixed price.</p>
       <div class="acts">
         <a class="book" href="#start">Book the 15-minute call</a>
       </div>
-      <p class="aside-note">I take one project at a time, in USD, paid by Wise.</p>
+      <p class="aside-note">One project at a time, in USD, paid by Wise.</p>
     </section>
 
     <div class="doc">
@@ -546,25 +780,110 @@
         <tbody>
           <tr>
             <th scope="row">Teardown</th>
-            <td class="inc">A ten-minute video of your page, three fixes ranked by what they cost you, and I ship the first one.</td>
+            <td class="inc">A ten-minute video, three fixes ranked by cost, and I ship the first.</td>
             <td class="days">48 hours</td>
             <td class="price">$149</td>
           </tr>
           <tr>
             <th scope="row">Landing page</th>
-            <td class="inc">One page in your words, a working form, deployed to your domain, one revision round.</td>
+            <td class="inc">One page, a working form, deployed, one revision round.</td>
             <td class="days">5 days</td>
             <td class="price">$299</td>
           </tr>
           <tr>
             <th scope="row">Launch site</th>
-            <td class="inc">That page plus two inner pages, analytics wired, two revision rounds, and a handover call.</td>
+            <td class="inc">That page plus two inner pages, analytics, two revisions.</td>
             <td class="days">9 days</td>
             <td class="price">$699</td>
           </tr>
         </tbody>
       </table>
-      <p class="rates-note">Quoted as a week, delivered in five days, and the number does not change halfway.</p>
+      <div class="builder" id="estimate">
+        <h3 class="builder-head">Build the estimate</h3>
+        <p class="builder-sub">Pick a base, tick what you need.</p>
+
+        <div class="builder-grid">
+          <div class="picks">
+            <fieldset>
+              <legend>Start with</legend>
+              <label class="pick">
+                <input type="radio" name="base" value="149" data-label="Teardown" data-days="2" />
+                <span class="box" aria-hidden="true"></span>
+                <span class="pick-name">Teardown</span>
+                <span class="pick-price">$149</span>
+              </label>
+              <label class="pick">
+                <input type="radio" name="base" value="299" data-label="Landing page" data-days="5" checked />
+                <span class="box" aria-hidden="true"></span>
+                <span class="pick-name">Landing page</span>
+                <span class="pick-price">$299</span>
+              </label>
+              <label class="pick">
+                <input type="radio" name="base" value="699" data-label="Launch site" data-days="9" />
+                <span class="box" aria-hidden="true"></span>
+                <span class="pick-name">Launch site</span>
+                <span class="pick-price">$699</span>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Add to it</legend>
+              <label class="addon">
+                <input type="checkbox" value="149" data-label="Extra page" data-days="2" />
+                <span class="box" aria-hidden="true"></span>
+                <span class="addon-text"><b>Extra page</b><small>A second or third page.</small></span>
+                <span class="addon-price">+$149</span>
+              </label>
+              <label class="addon">
+                <input type="checkbox" value="99" data-label="Copy polish" data-days="1" />
+                <span class="box" aria-hidden="true"></span>
+                <span class="addon-text"><b>Copy polish</b><small>Your words, shaped for the page.</small></span>
+                <span class="addon-price">+$99</span>
+              </label>
+              <label class="addon">
+                <input type="checkbox" value="120" data-label="Rush, 48 hours" data-rush="true" />
+                <span class="box" aria-hidden="true"></span>
+                <span class="addon-text"><b>Rush, 48 hours</b><small>Front of the week.</small></span>
+                <span class="addon-price">+$120</span>
+              </label>
+              <label class="addon">
+                <input type="checkbox" value="180" data-label="Search and AI answer pass" data-days="1" />
+                <span class="box" aria-hidden="true"></span>
+                <span class="addon-text"><b>Search and AI answer pass</b><small>Structured data and meta.</small></span>
+                <span class="addon-price">+$180</span>
+              </label>
+              <label class="addon">
+                <input type="checkbox" value="80" data-label="Extra revision round" />
+                <span class="box" aria-hidden="true"></span>
+                <span class="addon-text"><b>Extra revision round</b><small>One more batch of edits.</small></span>
+                <span class="addon-price">+$80</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <aside class="slip" aria-label="Your estimate">
+            <div class="slip-top">
+              <span>Estimate</span>
+              <span id="slip-ref">No. 0000</span>
+            </div>
+            <p class="slip-title">Your page</p>
+            <ul class="slip-lines" id="slip-lines"></ul>
+            <div class="slip-total">
+              <span>Total</span>
+              <strong id="slip-total">$299</strong>
+            </div>
+            <dl class="slip-meta">
+              <div><dt>Deposit</dt><dd id="slip-deposit">$150</dd></div>
+              <div><dt>Ready in</dt><dd id="slip-days">5 days</dd></div>
+              <div><dt>Valid</dt><dd>14 days</dd></div>
+            </dl>
+            <a class="book slip-cta" href="https://cal.com/subhankar-das-8900/15min">Book the call</a>
+            <p class="sr-only" id="slip-status" role="status"></p>
+          </aside>
+        </div>
+      </div>
+
+      <p class="rates-note">Quoted by the day, and the number does not move.</p>
     </section>
 
     <section class="print" id="terms">
@@ -583,7 +902,7 @@
           <h3>How you pay</h3>
           <ul>
             <li>Half to book the slot, half when it ships.</li>
-            <li>In full, and I start within 24 hours with one extra revision.</li>
+            <li>In full, and I start within 24 hours.</li>
             <li>The launch site can be split 40, 40, 20.</li>
           </ul>
         </div>
@@ -594,10 +913,10 @@
     <section class="runs" id="runs">
       <h2>How it runs</h2>
       <ol class="steps">
-        <li><span><b>Fifteen minutes on a call.</b> What the page has to do, who reads it, what done means.</span></li>
+        <li><span><b>Fifteen minutes on a call.</b> What the page has to do, and what done means.</span></li>
         <li><span><b>Half the fee.</b> Then one shared page for scope, dates, and the words you are sending me.</span></li>
         <li><span><b>A live preview on day two.</b> Feedback in one batch, not thirteen messages.</span></li>
-        <li><span><b>Deployed on your domain.</b> Lighthouse and accessibility reports attached, then the final invoice.</span></li>
+        <li><span><b>Deployed on your domain.</b> Reports attached, then the invoice.</span></li>
       </ol>
     </section>
 
@@ -606,11 +925,11 @@
       <dl class="qa">
         <div>
           <dt>Do you work with agencies?</dt>
-          <dd>Yes. White-label, your name on it, and I invoice the agency.</dd>
+          <dd>Yes. White-label, your name on it.</dd>
         </div>
         <div>
           <dt>What if I do not like the page?</dt>
-          <dd>You see it on day two. If the direction is wrong, you stop and pay nothing more.</dd>
+          <dd>You see it on day two. Wrong direction, you stop.</dd>
         </div>
         <div>
           <dt>Who writes the code?</dt>
@@ -618,18 +937,18 @@
         </div>
         <div>
           <dt>Why is it this cheap?</dt>
-          <dd>I am early, and I want the case study more than the margin. The price rises after three clients.</dd>
+          <dd>I am early, and I want the case study more than the margin.</dd>
         </div>
       </dl>
     </section>
 
     <section class="close-band" id="start">
       <h2>Book the call</h2>
-      <p>Fifteen minutes on Google Meet. Bring the page you have and the result you want.</p>
+      <p>Fifteen minutes on Google Meet. Bring the page and the result.</p>
       <div class="close-acts">
         <a class="book" href="https://cal.com/subhankar-das-8900/15min">Pick a time</a>
       </div>
-      <p class="aside-note">If I am the wrong person for the job, I will say so on the call.</p>
+      <p class="aside-note">If I am wrong for the job, I will say so.</p>
     </section>
       </div>
     </div>
@@ -663,6 +982,81 @@
   }, { rootMargin: "0px 0px -55% 0px" });
 
   document.querySelectorAll("main section[id]").forEach(function (s) { spy.observe(s); });
+})();
+<script>
+(function () {
+  var linesEl = document.getElementById("slip-lines");
+  if (!linesEl) return;
+
+  var totalEl = document.getElementById("slip-total");
+  var depEl = document.getElementById("slip-deposit");
+  var daysEl = document.getElementById("slip-days");
+  var refEl = document.getElementById("slip-ref");
+  var statusEl = document.getElementById("slip-status");
+  var bases = Array.prototype.slice.call(document.querySelectorAll('input[name="base"]'));
+  var adds = Array.prototype.slice.call(document.querySelectorAll(".addon input"));
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var money = function (n) { return "$" + n.toLocaleString("en-US"); };
+
+  refEl.textContent = "No. " + String(1000 + Math.floor(Math.random() * 9000));
+
+  var shown = 0;
+  var raf = 0;
+
+  function setTotal(to) {
+    if (reduce) { totalEl.textContent = money(to); shown = to; return; }
+    var from = shown;
+    var start = performance.now();
+    cancelAnimationFrame(raf);
+    function step(t) {
+      var p = Math.min(1, (t - start) / 320);
+      var e = 1 - Math.pow(1 - p, 3);
+      totalEl.textContent = money(Math.round(from + (to - from) * e));
+      if (p < 1) { raf = requestAnimationFrame(step); } else { shown = to; }
+    }
+    raf = requestAnimationFrame(step);
+  }
+
+  function draw() {
+    var base = bases.filter(function (b) { return b.checked; })[0];
+    if (!base) return;
+
+    var rows = [{ label: base.dataset.label, price: +base.value, base: true }];
+    var days = +base.dataset.days;
+    var rush = false;
+
+    adds.forEach(function (i) {
+      if (!i.checked) return;
+      rows.push({ label: i.dataset.label, price: +i.value });
+      if (i.dataset.rush) { rush = true; } else if (i.dataset.days) { days += +i.dataset.days; }
+    });
+
+    if (rush) days = 2;
+
+    linesEl.textContent = "";
+    rows.forEach(function (r) {
+      var li = document.createElement("li");
+      if (r.base) li.className = "is-base";
+      var name = document.createElement("span");
+      var price = document.createElement("span");
+      name.textContent = r.label;
+      price.textContent = money(r.price);
+      li.appendChild(name);
+      li.appendChild(price);
+      linesEl.appendChild(li);
+    });
+
+    var total = rows.reduce(function (a, b) { return a + b.price; }, 0);
+    var deposit = Math.round(total / 2);
+
+    setTotal(total);
+    depEl.textContent = money(deposit);
+    daysEl.textContent = days + " days";
+    statusEl.textContent = "Estimate " + money(total) + ", ready in " + days + " days, deposit " + money(deposit) + ".";
+  }
+
+  bases.concat(adds).forEach(function (i) { i.addEventListener("change", draw); });
+  draw();
 })();
 </script>
 </body>
