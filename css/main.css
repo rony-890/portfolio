@@ -1190,7 +1190,6 @@ a {
 
 .card .d {
   font-size: clamp(28px, 2.6vw, 48px);
-  transition: font-weight 0.4s;
 }
 
 .card .d + .small {
@@ -1517,6 +1516,12 @@ a {
   transition:
     background 0.3s,
     color 0.3s;
+}
+
+@supports (text-box: trim-both cap alphabetic) {
+  .pill {
+    text-box: trim-both cap alphabetic;
+  }
 }
 
 .pill:hover {
