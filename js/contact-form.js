@@ -1,45 +1,113 @@
-/* Contact form: submit without leaving the page, keep a real POST fallback. */
+/* Contact form: one question at a time (reel R10), then POST to Formspree.
+   No JS -> all three steps are shown at once and the plain POST still works. */
 (function () {
   var form = document.getElementById("contact-form");
   if (!form || !window.fetch) return;
-  var status = document.getElementById("form-status");
-  var button = form.querySelector("button[type=submit]");
 
-  function setStatus(text, state) {
-    if (!status) return;
-    status.textContent = text || "";
-    if (state) status.setAttribute("data-state", state);
-    else status.removeAttribute("data-state");
+  var steps = [].slice.call(form.querySelectorAll(".ct-step"));
+  var sent = form.querySelector(".ct-sent");
+  var submit = form.querySelector("button[type=submit]");
+  var chips = [].slice.call(form.querySelectorAll(".ct-chip"));
+  var need = form.querySelector('input[name="need"]');
+  var cur = 0;
+
+  function show(i) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach(function (s, k) {
+      s.hidden = k !== cur;
+    });
+    var first = steps[cur].querySelector("input, textarea");
+    if (first && window.matchMedia("(min-width: 641px)").matches) first.focus();
   }
 
-  form.addEventListener("submit", function (event) {
-    if (!form.checkValidity()) return;
-    event.preventDefault();
-    var data = new FormData(form);
-    var label = button ? button.textContent : "";
-    if (button) {
-      button.disabled = true;
-      button.textContent = "Sending";
+  function valid(i) {
+    var field = steps[i].querySelector("input[required], textarea[required]");
+    if (!field) return true;
+    if (!field.checkValidity()) {
+      field.reportValidity();
+      return false;
     }
-    setStatus("", null);
+    return true;
+  }
+
+  form.querySelectorAll(".ct-next").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (valid(cur)) show(cur + 1);
+    });
+  });
+
+  form.querySelectorAll(".ct-back").forEach(function (b) {
+    b.addEventListener("click", function () {
+      show(cur - 1);
+    });
+  });
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) {
+        c.setAttribute("aria-pressed", "false");
+      });
+      chip.setAttribute("aria-pressed", "true");
+      if (need) need.value = chip.getAttribute("data-need") || chip.textContent.trim();
+    });
+  });
+
+  form.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.tagName === "INPUT") {
+      e.preventDefault();
+      if (cur < steps.length - 1) {
+        if (valid(cur)) show(cur + 1);
+      } else if (submit) {
+        submit.click();
+      }
+    }
+  });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!valid(0)) return show(0);
+    if (!valid(1)) return show(1);
+    if (!need || !need.value) {
+      var firstChip = chips[0];
+      if (firstChip) firstChip.focus();
+      if (sent) sent.textContent = "Pick one of the four above.";
+      return;
+    }
+    var label = submit ? submit.textContent : "";
+    if (submit) {
+      submit.disabled = true;
+      submit.textContent = "Sending";
+    }
+    if (sent) sent.textContent = "";
+
     fetch(form.action, {
       method: "POST",
-      body: data,
+      body: new FormData(form),
       headers: { Accept: "application/json" },
     })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         form.reset();
-        setStatus("Message sent. Thank you.", "ok");
+        if (need) need.value = "";
+        chips.forEach(function (c) {
+          c.setAttribute("aria-pressed", "false");
+        });
+        steps.forEach(function (s, k) {
+          s.hidden = k !== 0;
+        });
+        cur = 0;
+        if (sent) sent.textContent = "Got it. I reply within a day (IST).";
       })
       .catch(function () {
-        setStatus("Could not send. Email instead?", "err");
+        if (sent) sent.textContent = "Could not send. Email instead: sdas169797@gmail.com";
       })
       .then(function () {
-        if (button) {
-          button.disabled = false;
-          button.textContent = label;
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = label;
         }
       });
   });
+
+  show(0);
 })();
