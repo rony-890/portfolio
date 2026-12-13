@@ -80,10 +80,10 @@
     }
     if (sent) sent.textContent = "";
 
-    fetch("/", {
+    fetch(form.action, {
       method: "POST",
-      body: new URLSearchParams(new FormData(form)).toString(),
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new FormData(form),
+      headers: { Accept: "application/json" },
     })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);

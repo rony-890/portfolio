@@ -1,7 +1,7 @@
 :root {
   --bg: #0f372b;
   --ink: #efe7da;
-  --muted: #ccc5b7;
+  --muted: #efe7da;
   --hair: #4f695e;
   --line: #c62f28;
   --black: #0a0a0a;
@@ -312,7 +312,7 @@ a {
 }
 
 #menu .mono {
-  color: #9aa09c;
+  color: #fff;
 }
 
 #menu .d {
@@ -1818,7 +1818,7 @@ a {
   --bg: #efe7da;
   --hair: #cfc3ae;
   --ink: #0f372b;
-  --muted: #5a6860;
+  --muted: #0f372b;
   color: var(--ink);
   position: fixed;
   inset: 0;
@@ -2078,7 +2078,7 @@ a {
 }
 
 #wipe .mono {
-  color: #9aa09c;
+  color: #fff;
 }
 
 @media (max-width: 760px) {
