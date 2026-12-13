@@ -282,6 +282,36 @@
     color: var(--ink-soft);
   }
 
+  /* who this is for */
+  .fit ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--space-s);
+  }
+  .fit li {
+    font-size: var(--text-body);
+    color: var(--ink);
+    padding-left: 1.2em;
+    position: relative;
+  }
+  .fit-yes li::before {
+    content: "+";
+    position: absolute;
+    left: 0;
+    color: var(--ink);
+  }
+  .fit-no li::before {
+    content: "\2014";
+    position: absolute;
+    left: 0;
+    color: var(--ink-soft);
+  }
+  .fit-no li {
+    color: var(--ink-soft);
+  }
+
   /* small print */
   .print {
     margin-top: clamp(var(--space-2xl), 8vw, var(--space-4xl));
@@ -759,7 +789,8 @@
       <nav class="rail" aria-label="Sections">
         <a href="#costs"><span>01</span><span>What it costs</span></a>
         <a href="#terms"><span>02</span><span>The small print</span></a>
-        <a href="#runs"><span>03</span><span>How it runs</span></a>
+        <a href="#fit"><span>03</span><span>Who this is for</span></a>
+        <a href="#runs"><span>04</span><span>How it runs</span></a>
         <a href="#questions"><span>04</span><span>Questions</span></a>
         <a href="#start"><span>05</span><span>Book the call</span></a>
       </nav>
@@ -907,6 +938,25 @@
         </div>
       </div>
       <p class="closer-rule">The price never moves. The scope does.</p>
+    </section>
+
+    <section class="fit" id="fit">
+      <h2>Who this is for</h2>
+      <div class="cols">
+        <div>
+          <ul class="fit-yes">
+            <li>You want it fixed this week, not "soon".</li>
+            <li>You will send the words and photos once, and let me write.</li>
+            <li>You want one page that sells, not a five-page brochure.</li>
+          </ul>
+        </div>
+        <div>
+          <ul class="fit-no">
+            <li>Not for you if you are shopping for the cheapest quote.</li>
+            <li>Not for you if you already have a design and just need someone to type it in.</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section class="runs" id="runs">
