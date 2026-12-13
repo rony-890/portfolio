@@ -1502,10 +1502,14 @@
           <form
             class="ct-form"
             id="contact-form"
+            name="contact"
             novalidate
-            action="https://formspree.io/f/xoedrlgz"
+            data-netlify="true"
+            netlify-honeypot="_gotcha"
+            action="/thanks.html"
             method="POST"
           >
+            <input type="hidden" name="form-name" value="contact" />
             <input type="hidden" name="_subject" value="Portfolio question or collaboration" />
             <input
               type="text"
@@ -1675,7 +1679,7 @@
     ></div>
     <script src="js/garden/garden-standalone.js?v=21"></script>
     <script src="js/curved-line-patch.js?v=7"></script>
-    <script src="js/contact-form.js?v=3" defer></script>
+    <script src="js/contact-form.js?v=4" defer></script>
     <script>
       (function () {
         "use strict";
