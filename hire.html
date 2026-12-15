@@ -276,6 +276,17 @@
     white-space: nowrap;
   }
 
+  .price-sub {
+    display: block;
+    margin-top: var(--space-xs);
+    font-family: var(--body);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    font-weight: 400;
+    color: var(--ink-soft);
+    white-space: normal;
+  }
+
   .rates-note {
     margin: var(--space-m) 0 0;
     font-size: var(--text-small);
@@ -839,7 +850,7 @@
             <th scope="row">Landing page</th>
             <td class="inc">One page, a working form, deployed, one revision round.</td>
             <td class="days">5 days</td>
-            <td class="price">$299</td>
+            <td class="price">$299<span class="price-sub">first three clients, then $499</span></td>
           </tr>
           <tr>
             <th scope="row">Launch site</th>
