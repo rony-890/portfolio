@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Subhankar Das, frontend. Rate card.</title>
+<title>Subhankar Das, frontend. Pricing.</title>
 <meta name="description" content="Fixed-price landing pages for founders and agencies: $149 for a teardown, $299 for one page, $699 for a launch site. Hand-written HTML and CSS, shipped in five days." />
 <meta name="theme-color" content="#0f372b" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-/* Hallmark · shape: Rate card (masthead, hero, rate table, estimate builder, small print, how it runs, questions, booking) · genre: editorial · theme: site (portfolio tokens, by project) · job: hire, the booking button in the hero and again at the close · nav: masthead plus a contents rail in the wide margin, one number per section, tracking the one in view · footer: one line, name and place · hero: custom, top-aligned sheet opener, no fill · signature: the price column set at display size and, under it, a slip you fill in, the whole page ruled and never carded · motion: the sheet settles once on load, the rail tracks the section in view, the slip total counts to the new number, colour on hover, all off under reduced motion · accent: one red, the two booking buttons, under 3% of the page */
+/* Hallmark · shape: Pricing (masthead, hero, rate table, estimate builder, small print, how it runs, questions, booking) · genre: editorial · theme: site (portfolio tokens, by project) · job: hire, the booking button in the hero and again at the close · nav: masthead plus a contents rail in the wide margin, one number per section, tracking the one in view · footer: one line, name and place · hero: custom, top-aligned sheet opener, no fill · signature: the price column set at display size and, under it, a slip you fill in, the whole page ruled and never carded · motion: the sheet settles once on load, the rail tracks the section in view, the slip total counts to the new number, colour on hover, all off under reduced motion · accent: one red, the two booking buttons, under 3% of the page */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, three competing rules at the section seams and a mono price column that fought the display face; set one accent rule, one hairline, and kept the money in mono so the prices read as a column */
 
   :root {
@@ -202,7 +202,7 @@
     color: var(--ink);
   }
 
-  /* the rate card */
+  /* the pricing table */
   .rates-wrap {
     padding-block: 0;
   }
@@ -281,6 +281,26 @@
     font-size: var(--text-small);
     color: var(--ink-soft);
   }
+
+  /* curiosity + contact hook */
+  .curious {
+    display: grid;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--hair);
+  }
+  .curious p {
+    font-size: var(--text-body);
+    color: var(--ink-soft);
+    max-width: 46ch;
+  }
+  .curious a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .curious a:hover { color: var(--accent, #c62f28); }
 
   /* who this is for */
   .fit ul {
@@ -830,6 +850,11 @@
         </tbody>
       </table>
       <p class="rates-note">Every project ends with the handover: domain, admin login, Google ownership, backup, a how-to video, phone test. Miss one and it is not really yours.</p>
+      <div class="curious">
+        <p>Three prices above, and that is the whole list.</p>
+        <p>If you want to know how the page gets built, or what I would change on your site first, <a href="#start">ask me on the call</a>. Fifteen minutes, no pitch.</p>
+      </div>
+
       <div class="builder" id="estimate">
         <h3 class="builder-head">Build the estimate</h3>
         <p class="builder-sub">Pick a base, tick what you need.</p>
